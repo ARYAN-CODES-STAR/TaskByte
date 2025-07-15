@@ -37,7 +37,8 @@ input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
   height: 16px;
   width: 16px;
-  background: #3b82f6; /* Tailwind blue-500 */
+  background: #3b82f6;
+  /* Tailwind blue-500 */
   border-radius: 9999px;
   cursor: pointer;
   position: relative;

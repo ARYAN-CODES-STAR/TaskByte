@@ -1,11 +1,10 @@
-import { Facebook, Twitter, Instagram } from "lucide-react"
+import { Facebook, Twitter, Instagram } from "lucide-react";
 
 export default function Footer() {
   return (
     <footer className="bg-blue-800 text-white py-8">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          
           <div>
             <h3 className="text-lg font-semibold mb-4">Filters</h3>
             <ul className="space-y-2">
@@ -61,9 +60,11 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-blue-700 mt-8 pt-4 text-center">
-          <p>&copy; {new Date().getFullYear()} WhatBytes. All rights reserved.</p>
+          <p>
+            &copy; {new Date().getFullYear()} WhatBytes. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
-  )
+  );
 }

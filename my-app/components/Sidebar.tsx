@@ -162,11 +162,11 @@ function SidebarContent() {
 
 function SidebarFallback() {
   return (
-    <div className="w-64 bg-gray-50 p-6 h-fit text-black">
+    <div className="w-64 p-6 h-fit text-black">
       <h2 className="text-lg font-semibold mb-6">Filters</h2>
       <div className="animate-pulse">
         <div className="h-4 bg-gray-200 rounded mb-2"></div>
-        <div className="h-4 bg-gray-200 rounded mb-2"></div>
+        <div className="h-4 bg-red-200 rounded mb-2"></div>
         <div className="h-4 bg-gray-200 rounded mb-4"></div>
         <div className="h-6 bg-gray-200 rounded"></div>
       </div>
