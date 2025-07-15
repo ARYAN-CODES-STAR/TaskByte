@@ -38,29 +38,18 @@
 import Sidebar from "@/components/Sidebar";
 import ProductGrid from "@/components/ProductGrid";
 import { getProducts } from "@/lib/products";
+import { Suspense } from "react";
 
-interface HomePageProps {
-  searchParams: Promise<{
-    category?: string;
-    minPrice?: string;
-    maxPrice?: string;
-    search?: string;
-  }>;
-}
-
-export default async function HomePage({ searchParams }: HomePageProps) {
-  // Await the searchParams before using its properties
-  const params = await searchParams;
-  
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: { category?: string; minPrice?: string; maxPrice?: string; search?: string }
+}) {
   const filters = {
-    category: params.category,
-    minPrice: params.minPrice
-      ? Number.parseInt(params.minPrice)
-      : undefined,
-    maxPrice: params.maxPrice
-      ? Number.parseInt(params.maxPrice)
-      : undefined,
-    search: params.search,
+    category: searchParams.category,
+    minPrice: searchParams.minPrice ? Number.parseInt(searchParams.minPrice) : undefined,
+    maxPrice: searchParams.maxPrice ? Number.parseInt(searchParams.maxPrice) : undefined,
+    search: searchParams.search,
   };
 
   const products = getProducts(filters);
@@ -68,7 +57,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   return (
     <div className="container mx-auto px-4 py-6">
       <div className="flex gap-6 bg-white">
-        <Sidebar />
+        <Suspense fallback={<div>Loading filters...</div>}>
+          <Sidebar />
+        </Suspense>
         <ProductGrid products={products} />
       </div>
     </div>
